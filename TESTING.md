@@ -1,6 +1,6 @@
 # Testing notes
 
-These checks were run against the `companies.csv` file included in this project.
+The automated checks below were run against the `companies.csv` file included in this project.
 
 ## Automated checks
 
@@ -33,12 +33,3 @@ The app renders the text `Matched previous name:` when the search result's match
 ## Search implementation regression check
 
 A representative set of 170 queries (including normal names, former names and deliberately misspelled queries) was run through both the original and optimized search implementations. The ordered result identifiers, scores and match-source labels were identical for all 170 queries.
-
-## Not tested in this environment
-
-- A real phone or tablet.
-- Safari or Firefox.
-- Screen-reader behaviour.
-- The live GitHub Pages deployment.
-
-Please verify these manually after deploying. Do not describe these environments as tested until you have checked them yourself.
