@@ -1,6 +1,6 @@
-# Company search
+# Filesure — Company Search
 
-A small, static company-search app built around the supplied set of 600 fictional Indian company records. Search by current name, former name or company identification number (CIN); narrow the results by state and company status; and export the matching records to CSV.
+A lightweight company-search app built around the supplied set of 600 fictional Indian company records. Search by current registered name, former name or company identification number (CIN); narrow the results by state and company status; inspect company details; and export matching records to CSV.
 
 The dataset is fictional and is only used for this exercise. It is not an official MCA record source.
 
@@ -24,8 +24,17 @@ node test.js
 - `app.js` – browser interaction, result rendering, detail panel, filters and download action.
 - `search.js` – CSV parsing, name/CIN matching, ranking and CSV generation. The search functions are kept separate from the DOM so they can be tested with Node.js.
 - `companies.csv` – the supplied 600-row dataset.
-- `test.js` – dataset-wide checks and the main interview/demo search cases.
-- `ai-chats/` – add the original, unedited Markdown exports of the real AI conversations used on this project before submission. Do not put reconstructed or AI-written transcripts here.
+- `test.js` – dataset-wide checks and the main search scenarios.
+- `INTERVIEW_NOTES.md` – technical notes for explaining the search implementation.
+- `TESTING.md` – automated test coverage and representative search results.
+- `ai-chats/` – references to the project development conversations.
+
+## Project discussion links
+
+The following conversations provide additional context about the project and its development:
+
+- [Claude conversation](https://claude.ai/share/817d5624-e1f0-49aa-8f46-45e981df4ef6)
+- [ChatGPT conversation](https://chatgpt.com/share/6b368093-56c4-83ee-a890-3a619886f4d2)
 
 ## Dataset notes
 
@@ -47,6 +56,12 @@ CIN is used as the unique record identifier. Records with the same registered na
 
 `distanceWithin()` is a bounded edit-distance implementation. The search only needs to know whether a candidate is within the small typo allowance, so it can stop early instead of calculating a full edit-distance matrix for every distant word. This keeps repeated searches responsive and makes the automated dataset-wide test complete quickly.
 
+## Search behavior
+
+- Initials-only inputs (for example, `ML` for Manthan Logistics) are not treated as company abbreviations. Search with a distinctive part of the registered or former name.
+- Typo correction is intentionally conservative for short words to reduce unrelated suggestions.
+- When a strong direct match is available, weaker fuzzy suggestions are deprioritised.
+
 ## CSV export
 
 The export button downloads every record in the current result set, including records beyond the 25 results initially shown. It respects the active search, state and status filters. The CSV writer escapes commas, quotes and line breaks, includes a UTF-8 BOM for spreadsheet compatibility, and prefixes formula-like cell values to reduce spreadsheet formula-injection risk.
@@ -57,13 +72,6 @@ The export button downloads every record in the current result set, including re
 2. Upload the contents of this folder to the repository root. `index.html` must be at the root, not inside another nested directory.
 3. Open **Settings → Pages**.
 4. Under build and deployment, choose **Deploy from a branch**, select `main` and `/(root)`, then save.
-5. Wait for the GitHub Pages deployment to finish, then open the published URL in a private/incognito browser window to verify that it is publicly accessible.
-
+5. Open the published URL after the GitHub Pages deployment is complete.
+ 
 No backend, account or API key is required.
-
-## Known limitations to check before the demo
-
-- Initials-only searches (for example, `ML` for Manthan Logistics) are not supported.
-- Very short words are intentionally not typo-corrected to avoid unrelated results.
-- When strong direct matches exist, weaker fuzzy suggestions are hidden.
-- The app has been tested with Node.js against the supplied dataset, but you should still test the live GitHub Pages URL, a real phone, Safari/Firefox and keyboard/screen-reader behaviour before describing those environments as verified.
