@@ -24,6 +24,6 @@ A former-name score is reduced by three points. `search()` records whether the m
 
 The app only allows a small number of spelling errors. It does not need the exact distance between two very different words. `distanceWithin()` stops once a comparison cannot fit the typo allowance. The transposition rule treats swapping adjacent letters as one edit. This reduces work during live typing and during the automated test that searches all 600 records.
 
-## Things to be honest about
+## Automated test coverage
 
-The app has automated Node.js coverage for the supplied CSV and known edge cases. That does not prove it works on every browser or assistive technology. Check the actual deployed site on a phone, Safari/Firefox and with keyboard navigation before saying those checks passed.
+The Node.js test suite checks the supplied dataset and representative search scenarios, including exact CIN lookup, registered-name lookup, former-name lookup, common legal-suffix variations, typo handling, filters and CSV output. See [TESTING.md](TESTING.md) for the command and the recorded results.
