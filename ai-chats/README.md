@@ -1,7 +1,12 @@
-# AI chat exports
+# AI conversation references
 
-Before submitting this project, place the original, unedited Markdown exports of every AI conversation used for this task in this folder.
+These shared conversations provide additional context about the Filesure company-search project:
 
-Export the chats directly from the AI service or with a chat-export extension. Open each `.md` file and verify that it includes your own full prompts as well as the assistant replies. Keep the corresponding share links for the submission form.
+- [Claude conversation](https://claude.ai/share/817d5624-e1f0-49aa-8f46-45e981df4ef6)
+- [ChatGPT conversation](https://chatgpt.com/share/6b368093-56c4-83ee-a890-3a619886f4d2)
 
-Do not use reconstructed summaries, rewritten transcripts or AI-generated versions of the conversations. This README is only a reminder; it is not a substitute for the actual exports.
+Keep these share links available for the project submission form or other requested project references.
+
+## Transcript exports
+
+When a submission specifically requests transcript files, place the original, unedited Markdown exports of the relevant AI conversations in this folder. Verify that each export includes your full prompts as well as the assistant replies. Do not use reconstructed summaries, rewritten transcripts or AI-generated replacements for the original exports.
