@@ -1,0 +1,28 @@
+:root { color-scheme: light; --ink:#182a33; --muted:#566b75; --line:#d8e1e4; --accent:#0b6e75; --tint:#eef6f6; }
+* { box-sizing: border-box; }
+body { margin:0; background:#fff; color:var(--ink); font:15px/1.5 system-ui, sans-serif; }
+main { max-width:920px; margin:auto; padding:32px 20px; }
+h1 { font-size:22px; margin:0 0 14px; }
+input, select, button { font:inherit; color:inherit; background:#fff; border:1px solid var(--line); border-radius:6px; padding:8px 12px; }
+button { cursor:pointer; } button:disabled { opacity:.45; cursor:default; } [hidden] { display:none !important; }
+:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+#q { width:100%; font-size:18px; padding:13px 14px; border-color:var(--accent); }
+.filters { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 20px; }
+.bar { display:flex; justify-content:space-between; align-items:center; gap:12px; color:var(--muted); border-bottom:1px solid var(--line); padding-bottom:8px; }
+ul#list { list-style:none; margin:0; padding:0; }
+#list button { display:block; width:100%; text-align:left; border:0; border-bottom:1px solid var(--line); border-radius:0; padding:12px 6px; }
+#list button:hover { background:var(--tint); }
+#list button > span { display:block; }
+.meta { display:flex !important; flex-wrap:wrap; gap:2px 18px; color:var(--muted); font-size:13px; }
+.cin { color:var(--ink); font-variant-numeric:tabular-nums; }
+.sub { color:var(--muted); font-size:13px; } .hit { color:var(--accent); font-size:13px; font-weight:600; }
+.badge { font-size:12px; border:1px solid var(--line); border-radius:4px; padding:0 6px; white-space:nowrap; }
+.badge.ok { border-color:var(--accent); color:var(--accent); }
+#empty { padding:20px 0; } #more { margin-top:14px; }
+footer { margin-top:32px; color:var(--muted); font-size:12px; }
+dialog { position:fixed; inset:0 0 0 auto; margin:0; height:100%; max-height:100%; width:380px; max-width:100%; border:0; border-left:1px solid var(--line); padding:20px; color:var(--ink); overflow-wrap:anywhere; }
+dialog::backdrop { background:rgb(24 42 51 / .25); }
+#close { float:right; } h2 { font-size:19px; clear:both; padding-top:12px; }
+dt { color:var(--muted); font-size:13px; } dd { margin:0 0 12px; }
+.warn { background:var(--tint); padding:8px 10px; }
+@media (max-width:600px) { main { padding:20px 14px; } .filters select { flex:1; min-width:0; } dialog { width:100%; border:0; } }

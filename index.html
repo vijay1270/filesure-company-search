@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Company search</title><link rel="stylesheet" href="style.css"></head><body>
+<main>
+  <h1>Company search</h1>
+  <input id="q" type="search" maxlength="100" autocomplete="off" autofocus aria-label="Search by name, previous name or CIN" placeholder="Name, previous name or CIN">
+  <div class="filters">
+    <select id="state" aria-label="State"><option value="">All states</option></select>
+    <select id="status" aria-label="Status"><option value="">All statuses</option></select>
+    <button id="clear" hidden>Clear</button>
+  </div>
+  <div class="bar"><span id="count" aria-live="polite">Loading records…</span><button id="export" disabled>Export CSV</button></div>
+  <ul id="list"></ul>
+  <div id="empty" hidden></div>
+  <button id="more" hidden>Show more</button>
+  <footer>All company records here are fictional.</footer>
+</main>
+<dialog id="panel" aria-label="Company details"><button id="close">Close</button><div id="details"></div></dialog>
+<script src="search.js"></script><script src="app.js"></script>
+</body></html>
