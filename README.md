@@ -25,16 +25,9 @@ node test.js
 - `search.js` – CSV parsing, name/CIN matching, ranking and CSV generation. The search functions are kept separate from the DOM so they can be tested with Node.js.
 - `companies.csv` – the supplied 600-row dataset.
 - `test.js` – dataset-wide checks and the main search scenarios.
-- `INTERVIEW_NOTES.md` – technical notes for explaining the search implementation.
 - `TESTING.md` – automated test coverage and representative search results.
-- `ai-chats/` – references to the project development conversations.
+- `ai-chats/` – original Markdown exports of AI conversations used during project development.
 
-## Project discussion links
-
-The following conversations provide additional context about the project and its development:
-
-- [Claude conversation](https://claude.ai/share/817d5624-e1f0-49aa-8f46-45e981df4ef6)
-- [ChatGPT conversation](https://chatgpt.com/share/6b368093-56c4-83ee-a890-3a619886f4d2)
 
 ## Dataset notes
 
